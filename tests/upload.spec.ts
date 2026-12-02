@@ -4,7 +4,7 @@ const path = require('path');
 test.describe('Upload File', () => {
   test('should upload a test file', async ({ page }) => {
     // Open url
-    await page.goto("https://practice.automationbro.com/cart/");
+    await page.goto("https://practice.sdetunicorns.com/cart/");
 
     // provide test file path
     const filePath = path.join(__dirname, '../data/3mb-file.pdf');
@@ -29,7 +29,7 @@ test.describe('Upload File', () => {
 
   test('should upload a test file on a hidden input field', async ({ page }) => {
     // Open url
-    await page.goto("https://practice.automationbro.com/cart/");
+    await page.goto("https://practice.sdetunicorns.com/cart/");
 
     // provide test file path
     const filePath = path.join(__dirname, '../data/logotitle.png');

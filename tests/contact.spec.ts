@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Contact', () => {
   test('Fill contact form and verify success message', async ({ page }) => {
     // open contact page
-    await page.goto('https://practice.automationbro.com/contact')
+    await page.goto('https://practice.sdetunicorns.com/contact')
 
     //  fill out the input fields
     await page.locator('.contact-name input').fill('Test Name')
