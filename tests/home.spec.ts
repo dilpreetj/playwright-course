@@ -1,17 +1,17 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Home', () => {
-  test('Open HomePage and verify title', async ({ page }) => {
+  test('Open home page and verify title', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com/');
+    await page.goto('https://practice.sdetunicorns.com');
 
     // verify title
-    await expect(page).toHaveTitle('E-Commerce Site – Automation Bro');
+    await expect(page).toHaveTitle('Practice E-Commerce Site – SDET Unicorns');
   })
 
   test('Open About page and verify title', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com/about');
+    await page.goto('https://practice.sdetunicorns.com/about');
 
     // verify title
     await expect(page).toHaveTitle('About – Practice E-Commerce Site');
@@ -19,7 +19,7 @@ test.describe('Home', () => {
 
   test('Click get started button using CSS Selector', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com');
+    await page.goto('https://practice.sdetunicorns.com');
     
     await expect(page).not.toHaveURL(/.*#get-started/);
 
@@ -32,7 +32,7 @@ test.describe('Home', () => {
 
   test('Verify heading text is visible using text selector', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com');
+    await page.goto('https://practice.sdetunicorns.com');
 
     // find the text locator
     const headingText = page.locator('text=Think different. Make different.')
@@ -44,11 +44,10 @@ test.describe('Home', () => {
 
   test('Verify home link is enabled using text and css selector', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com');
+    await page.goto('https://practice.sdetunicorns.com');
 
     // find the home text
-    // const homeText = await page.locator('#primary-menu >> text=Home')
-    const homeText = page.locator('#primary-menu:has-text("Home")')
+    const homeText = page.locator('#zak-primary-menu >> text=Home')
 
     // verify home text is enabled
     await expect(homeText).toBeEnabled();
@@ -56,10 +55,12 @@ test.describe('Home', () => {
 
   test('Verify search icon is visible using xpath selector', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com');
+    await page.goto('https://practice.sdetunicorns.com');
 
     // find the search icon
-    const searchIcon = page.locator('//*[@id="primary-menu"]//*[@class="tg-icon tg-icon-search"]')
+    const searchIcon = page.locator(
+      '//*[contains(@class,"desktop")]//*[@class="zak-header-search__toggle"]'
+    )
 
     // verify search icon is visible
     await expect(searchIcon).toBeVisible();
@@ -76,10 +77,10 @@ test.describe('Home', () => {
     ];
 
     // open url
-    await page.goto('https://practice.automationbro.com');
+    await page.goto('https://practice.sdetunicorns.com');
 
     // find the nav links
-    const navLinks = page.locator('#primary-menu li[id*=menu]')
+    const navLinks = page.locator('#zak-primary-menu li[id*=menu]')
 
     // print out all the links
     for (const el of await navLinks.elementHandles()) {

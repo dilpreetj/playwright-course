@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Contact', () => {
   test('Fill contact form and verify success message', async ({ page }) => {
     // open contact page
-    await page.goto('https://practice.automationbro.com/contact')
+    await page.goto('https://practice.sdetunicorns.com/contact')
 
     //  fill out the input fields
     await page.locator('.contact-name input').fill('Test Name')
@@ -15,7 +15,7 @@ test.describe('Contact', () => {
     await expect.soft(page.locator('.contact-message textarea')).toHaveText("Fail test message")
 
     // click submit
-    await page.locator('button[type=submit]').click()
+    await page.getByRole('button', { name: 'Submit' }).click()
 
     expect(test.info().errors.length).toBeLessThan(1)
 
