@@ -13,7 +13,7 @@ class HomePage {
     this.getStartedBtn = page.locator('#get-started')
     this.headingText = page.locator('text=Think different. Make different.')
     this.homeLink = page.locator('#zak-primary-menu >> text=Home');
-    this.searchIcon = page.locator('//*[contains(@class,"desktop")]//*[@class="zak-header-search__toggle"]');
+    this.searchIcon = page.locator('//*[@id="primary-menu"]//*[@class="tg-icon tg-icon-search"]');
     this.navLinks = page.locator('#zak-primary-menu li[id*=menu]');
   }
 
