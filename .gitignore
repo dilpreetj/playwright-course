@@ -8,3 +8,4 @@ node_modules/
 /playwright/.auth/
 loggedInState.json
 notLoggedInState.json
+allure-*
