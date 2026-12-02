@@ -32,7 +32,7 @@ test.describe('Home', () => {
     await expect(page).toHaveURL(/.*#get-started/);
   })
 
-  test('Verify heading text is visible using text selector', async ({ page }) => {
+  test('Verify heading text is visible using text selector', async () => {
     // find the text locator
     const headingText = await homePage.headingText
 
@@ -41,7 +41,7 @@ test.describe('Home', () => {
     await expect(headingText).toBeVisible();
   })
 
-  test('Verify home link is enabled using text and css selector', async ({ page }) => {
+  test('Verify home link is enabled using text and css selector', async () => {
     // find the home text
     const homeText = await homePage.homeLink
 
@@ -49,7 +49,7 @@ test.describe('Home', () => {
     await expect(homeText).toBeEnabled();
   })
 
-  test('Verify search icon is visible using xpath selector', async ({ page }) => {
+  test('Verify search icon is visible using xpath selector', async () => {
     // find the search icon
     const searchIcon = await homePage.searchIcon
 
@@ -57,7 +57,7 @@ test.describe('Home', () => {
     await expect(searchIcon).toBeVisible();
   })
 
-  test('Verify text of all nav links', async ({ page }) => {
+  test('Verify text of all nav links', async () => {
     const expectedLinks = [
       "Home",
       "About",
