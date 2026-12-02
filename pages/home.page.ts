@@ -12,13 +12,13 @@ class HomePage {
     this.page = page;
     this.getStartedBtn = page.locator('#get-started')
     this.headingText = page.locator('text=Think different. Make different.')
-    this.homeLink = page.locator('#primary-menu:has-text("Home")')
-    this.searchIcon = page.locator('//*[@id="primary-menu"]//*[@class="tg-icon tg-icon-search"]')
-    this.navLinks = page.locator('#primary-menu li[id*=menu]')
+    this.homeLink = page.locator('#zak-primary-menu >> text=Home');
+    this.searchIcon = page.locator('//*[contains(@class,"desktop")]//*[@class="zak-header-search__toggle"]');
+    this.navLinks = page.locator('#zak-primary-menu li[id*=menu]');
   }
 
   async navigate() {
-    await this.page.goto('https://practice.automationbro.com/');
+    await this.page.goto('https://practice.sdetunicorns.com/');
   }
 
   getNavLinksText() {

@@ -4,19 +4,19 @@ import HomePage from '../pages/home.page';
 test.describe('Home', () => {
   let homePage: HomePage;
 
-  test('Open HomePage and verify title', async ({ page }) => {
+  test('Open home page and verify title', async ({ page }) => {
     homePage = new HomePage(page);
 
     // open url
     await homePage.navigate()
 
     // verify title
-    await expect(page).toHaveTitle('E-Commerce Site – Automation Bro');
+    await expect(page).toHaveTitle('Practice E-Commerce Site – SDET Unicorns');
   })
 
   test('Open About page and verify title', async ({ page }) => {
     // open url
-    await page.goto('https://practice.automationbro.com/about');
+    await page.goto('https://practice.sdetunicorns.com/about');
 
     // verify title
     await expect(page).toHaveTitle('About – Practice E-Commerce Site');

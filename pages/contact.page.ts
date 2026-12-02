@@ -15,12 +15,12 @@ class ContactPage {
     this.emailInput = page.locator('.contact-email input')
     this.phoneInput = page.locator('.contact-phone input')
     this.messageTextArea = page.locator('.contact-message textarea')
-    this.submitBtn = page.locator('button[type=submit]')
+    this.submitBtn = page.getByRole('button', { name: 'Submit' });
     this.successTxt = page.locator('div[role="alert"]')
   }
 
   async navigate() {
-    await this.page.goto('https://practice.automationbro.com/contact');
+    await this.page.goto('https://practice.sdetunicorns.com/contact');
   }
 
   async submitForm(name: string, email: string, phone: string, message: string) {
