@@ -15,7 +15,7 @@ test.describe('Upload File', () => {
     const filePath = path.join(__dirname, '../data/3mb-file.pdf');
     
     // upload test file
-    cartPage.uploadComponent().uploadFile(filePath);
+    await cartPage.uploadComponent().uploadFile(filePath);
 
     // assertion
     await expect(cartPage.uploadComponent().successTxt)
