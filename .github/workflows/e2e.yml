@@ -1,0 +1,18 @@
+name: e2e
+on: [push]
+jobs:
+  test-e2e:
+    name: Run E2E tests
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run your tests
+        run: npx playwright test tests/home.spec.ts
