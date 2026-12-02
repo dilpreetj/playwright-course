@@ -11,12 +11,17 @@ test.describe('Contact', () => {
     await page.locator('.contact-phone input').fill('134567864')
     await page.locator('.contact-message textarea').fill('This is a test message')
 
+    // add a soft assertion
+    await expect.soft(page.locator('.contact-message textarea')).toHaveText("Fail test message")
+
     // click submit
     await page.getByRole('button', { name: 'Submit' }).click()
 
+    expect(test.info().errors.length).toBeLessThan(1)
+
     // verify success message
     const successAlert = page.locator('div[role="alert"]')
-    await expect(successAlert).toHaveText('Thanks for contacting us! We will be in touch with you shortly')
+    await expect(successAlert).toHaveText('for contacting us! We will be in touch with you shortly')
   })
 
 })
