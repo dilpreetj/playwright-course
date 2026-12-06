@@ -1,23 +1,27 @@
-name: "e2e"
+name: e2e
 on: [push]
 jobs:
   test-e2e:
     name: Run E2E tests
-    runs-on: ubuntu-20.04
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '14'
+          node-version: lts/*
       - name: Install dependencies
         run: npm ci
-      - name: Install Playwright
-        run: npx playwright install --with-deps
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
       - name: Run your tests
         run: npx playwright test tests/home.spec.ts
       - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v2
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
         with:
-          name: Test Results
-          path: test-results
+          name: test-results
+          path: |
+            allure-results/
+            test-results/
+          retention-days: 30

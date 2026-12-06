@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import CartPage from '../pages/cart.page';
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const path = require('path');
+import path from 'path';
 
 test.describe('Upload File', () => {
   let cartPage: CartPage;
@@ -19,7 +18,7 @@ test.describe('Upload File', () => {
       const filePath = path.join(__dirname, `../data/${name}`);
       
       // upload test file
-      cartPage.uploadComponent().uploadFile(filePath);
+      await cartPage.uploadComponent().uploadFile(filePath);
   
       // assertion
       await expect(cartPage.uploadComponent().successTxt)
