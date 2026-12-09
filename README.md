@@ -1,5 +1,5 @@
 # Playwright Course
-This repository is part of the [Playwright - Complete Beginner Course](https://sdetunicorns.com/course/playwright-complete-beginner-course/) on Udemy.
+This repository is part of the [Playwright Automation with TypeScript](https://www.udemy.com/course/playwright-complete-beginner-course/) course on Udemy.
 
 ## Install packages
 `npm install`
