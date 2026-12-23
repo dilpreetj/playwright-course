@@ -16,7 +16,7 @@ class OrderPage {
   }
 
   itemName(name: string) {
-    return this.page.getByText(name, { exact: true });
+    return this.page.getByRole('cell', { name, exact: true }).filter({ visible: true });
   }
 }
 

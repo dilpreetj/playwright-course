@@ -1,0 +1,27 @@
+# Checkout flow test ideas
+
+- **Search returns matching products:** Searching "Dell" from the header search box navigates to `/shop-grid-standard?name=Dell` and lists Dell products, including the Dell Chromebook 11 3120 at $700.00.
+- **Search with no match shows empty state:** Searching for a term with no products shows no product cards and no error.
+- **Product page shows details:** Opening the Chromebook from search results goes to `/product/63448f0500b2931578c0a5ab` with the title, price, and "Add To Cart" button.
+- **Add to cart updates header badge:** Clicking "Add To Cart" on the product page changes the header cart badge from 0 to 1.
+- **Mini-cart shows added item:** After adding, the header cart dropdown lists the Chromebook with quantity 1, $700.00, a total of $700.00, and "view cart" and "checkout" links.
+- **Mini-cart product link is valid:** The product link in the mini-cart should point to `/product/63448f0500b2931578c0a5ab`. It currently points to `/product/undefined`, so this is a likely bug.
+- **Cart page lists the item:** `/cart` shows one row with the Chromebook, unit price $700.00, quantity 1, and subtotal $700.00.
+- **Cart totals are correct:** Total products and Grand Total both show $700.00 for one item.
+- **Quantity increase updates totals:** Clicking "+" on the cart page changes quantity to 2, the subtotal to $1,400.00, and the grand total to $1,400.00. The header badge should also update to 2.
+- **Quantity decrease updates totals:** Clicking "-" at quantity 2 returns quantity to 1 and totals to $700.00.
+- **Quantity cannot go below 1:** Clicking "-" at quantity 1 should keep quantity at 1 or remove the item, and should not show a negative value.
+- **Remove item empties cart:** Clicking the remove button on the cart row removes the item, and the cart shows an empty state with totals at $0.00.
+- **Clear cart removes all items:** Clicking "Clear Shopping Cart" removes all items and updates the header badge to 0.
+- **Continue Shopping returns to products:** Clicking "Continue Shopping" navigates to `/shop-grid-standard` and keeps the cart contents.
+- **Cart persists across reload:** Reloading `/cart` keeps the item, quantity, and totals.
+- **Proceed to Checkout from cart:** Clicking "Proceed to Checkout" navigates to `/checkout`.
+- **Checkout requires login for guests:** A logged-out user clicking "Proceed to Checkout" is redirected to `/login`, and the cart contents are kept.
+- **Login returns user to checkout:** After logging in from the redirect, the user should land on checkout with the cart items still present. Currently unverified because the flow was not tested with credentials.
+- **Invalid login shows error:** Submitting wrong credentials on `/login` shows an error message and keeps the user on the login page.
+- **Empty login fields are rejected:** Clicking "Login" with empty email and password shows validation messages and does not submit.
+- **Checkout with empty cart is blocked:** Opening `/checkout` with an empty cart should show an empty-cart message or redirect to the shop, not a payable form.
+- **Checkout form shows order summary:** The checkout page lists the Chromebook, quantity, and $700.00 grand total, matching the cart.
+- **Checkout required fields validate:** Submitting checkout with required fields blank shows validation errors and does not place an order.
+- **Successful order placement:** Completing the checkout form with valid data creates an order and shows a confirmation with an order number. The cart should be empty afterwards.
+- **Order appears in order history:** After placing an order, `/order` lists the new order with the Chromebook and $700.00 total.
