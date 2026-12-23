@@ -18,5 +18,7 @@ test.describe('Shop', () => {
     for (const product of products) {
       await expect(shopPage.productName(product.name)).toBeVisible();
     }
+
+    await expect(shopPage.noResultsTxt).toBeHidden();
   });
 });
